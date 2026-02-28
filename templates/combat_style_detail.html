@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ style.name }} | Demon Slayer Explorer{% endblock %}
+
+{% set theme = style.name|style_theme %}
+
+{% block content %}
+<!-- Detail Hero -->
+<section class="relative h-[350px] overflow-hidden">
+    {% if style.img %}
+    <div class="absolute inset-0">
+        <img src="{{ style.img }}" alt="{{ style.name }}"
+            class="w-full h-full object-cover opacity-20 blur-lg scale-110">
+    </div>
+    {% endif %}
+    <div class="absolute inset-0 bg-gradient-to-b from-ds-bg/50 to-ds-bg"></div>
+    <div class="relative z-10 h-full max-w-[1280px] mx-auto px-6 flex items-end pb-8">
+        <a href="{{ url_for('main.combat_styles') }}"
+            class="inline-flex items-center gap-2 text-gray-400 text-sm hover:text-crimson transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            Volver a Estilos
+        </a>
+    </div>
+</section>
+
+<!-- Detail Content -->
+<section class="pb-24 -mt-4">
+    <div class="max-w-[900px] mx-auto px-6">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row items-center gap-10 mb-16" data-reveal="scale">
+            {% if style.img %}
+            <div
+                class="cs-glow cs-{{ theme }} relative w-[280px] min-w-[280px] rounded-2xl overflow-hidden border border-white/[0.06] shadow-2xl max-md:w-[200px] max-md:min-w-0">
+                <img src="{{ style.img }}" alt="{{ style.name }}"
+                    class="w-full aspect-square object-cover cs-anim-target">
+                <div class="absolute -inset-5 rounded-full blur-3xl -z-10 animate-pulse-glow"
+                    style="background: var(--cs-glow)"></div>
+            </div>
+            {% endif %}
+            <div class="max-md:text-center">
+                <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
+                    style="background: var(--cs-glow, rgba(225,29,72,0.15)); color: var(--cs-color, #e11d48); border: 1px solid var(--cs-color, #e11d48)">
+                    {{ theme|upper }}
+                </span>
+                <h1 class="font-heading text-[clamp(2rem,4vw,3rem)] font-bold mb-6 cs-accent"
+                    style="color: var(--cs-color)">{{ style.name }}</h1>
+                <p class="text-gray-400 leading-relaxed text-lg">{{ style.description }}</p>
+            </div>
+        </div>
+
+        <!-- Characters -->
+        {% if style.combat_style_character %}
+        <div class="animate-on-scroll">
+            <div class="flex items-center gap-3 mb-6">
+                <h2 class="font-heading text-xl font-bold">Usuarios de este Estilo</h2>
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold"
+                    style="background: var(--cs-glow, rgba(225,29,72,0.15)); color: var(--cs-color, #e11d48)">
+                    {{ style.combat_style_character|length }}
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {% for char in style.combat_style_character %}
+                <a href="{{ url_for('main.character_detail', character_id=char.id) }}"
+                    class="cs-glow cs-{{ theme }} flex items-center gap-4 bg-ds-card border border-white/[0.06] rounded-xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg group">
+                    {% if char.img %}
+                    <div class="w-16 h-16 min-w-[64px] rounded-full overflow-hidden border-2 border-white/[0.06]">
+                        <img src="{{ char.img }}" alt="{{ char.name }}"
+                            class="w-full h-full object-cover cs-anim-target">
+                    </div>
+                    {% else %}
+                    <div
+                        class="w-16 h-16 min-w-[64px] rounded-full bg-ds-surface flex items-center justify-center border-2 border-white/[0.06]">
+                        <span class="text-2xl">👤</span>
+                    </div>
+                    {% endif %}
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-heading font-semibold text-sm group-hover:text-crimson transition-colors">{{
+                            char.name }}</h4>
+                        {% if char.description %}
+                        <p class="text-xs text-gray-500 line-clamp-2 mt-1">{{ char.description[:100] }}</p>
+                        {% endif %}
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        class="text-gray-600 group-hover:text-crimson transition-colors flex-shrink-0">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

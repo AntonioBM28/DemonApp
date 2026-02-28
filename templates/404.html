@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}404 - Página no encontrada | Demon Slayer Explorer{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex items-center justify-center px-6">
+    <div class="text-center">
+        <div class="font-heading font-black text-[clamp(6rem,15vw,12rem)] leading-none bg-gradient-to-r from-crimson to-gold bg-clip-text text-transparent mb-4"
+            data-glitch data-text="404">
+            404</div>
+        <h1 class="font-heading text-2xl font-bold mb-3" data-reveal="up">Página no encontrada</h1>
+        <p class="text-gray-400 mb-8 max-w-sm mx-auto" data-reveal="up">La página que buscas no existe o ha sido movida
+        </p>
+        <a href="{{ url_for('main.home') }}"
+            class="inline-flex items-center gap-2 px-7 py-3 bg-crimson hover:bg-crimson-dark text-white rounded-full font-heading font-semibold transition-all hover:-translate-y-0.5"
+            data-magnetic data-ripple data-reveal="scale">
+            Volver al Inicio
+        </a>
+    </div>
+</section>
+{% endblock %}

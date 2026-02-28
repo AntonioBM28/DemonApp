@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Demon Slayer Explorer | Personajes{% endblock %}
+
+{% block content %}
+<section class="pt-32 pb-24">
+    <div class="max-w-[1280px] mx-auto px-6">
+        <div class="text-center mb-16 animate-on-scroll">
+            <span
+                class="inline-block px-4 py-1 bg-crimson/10 text-crimson rounded-full text-xs font-semibold uppercase tracking-widest mb-4">Explorar</span>
+            <h1 class="font-heading text-3xl md:text-4xl font-bold mb-3">Todos los Personajes</h1>
+            <p class="text-gray-400 max-w-md mx-auto">Guerreros, demonios y aliados del mundo de Kimetsu no Yaiba</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for char in characters %}
+            <a href="{{ url_for('main.character_detail', character_id=char.id) }}"
+                class="group relative bg-ds-card border border-white/[0.06] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-white/20 hover:shadow-[0_0_40px_rgba(225,29,72,0.1)] animated-border"
+                id="char-{{ char.id }}" data-tilt data-reveal="up">
+                <div class="relative overflow-hidden aspect-[3/4]">
+                    <img src="{{ char.img }}" alt="{{ char.name }}"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ds-card via-transparent to-transparent"></div>
+                    <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider
+                        {% if char.race|lower == 'demon' %}bg-rose-500/30 text-rose-400 border border-rose-500/30
+                        {% else %}bg-blue-500/30 text-blue-400 border border-blue-500/30{% endif %}">
+                        {{ char.race }}
+                    </span>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-heading text-base font-bold mb-1">{{ char.name }}</h3>
+                    {% if char.quote %}
+                    <p class="text-sm text-gray-400 italic line-clamp-2">"{{ char.quote[:80] }}{% if char.quote|length >
+                        80 %}...{% endif %}"</p>
+                    {% endif %}
+                </div>
+                <div class="card-shine"></div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if pagination %}
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mt-16">
+            {% if pagination.previousPage %}
+            <a href="{{ url_for('main.characters', page=current_page-1) }}"
+                class="inline-flex items-center gap-2 px-6 py-2.5 bg-ds-card border border-white/[0.06] rounded-full text-sm font-medium hover:border-crimson hover:text-crimson transition-all">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Anterior
+            </a>
+            {% endif %}
+
+            <span class="text-sm text-gray-400">
+                Página <span class="text-crimson font-bold">{{ current_page }}</span> de {{ pagination.totalPages }}
+            </span>
+
+            {% if pagination.nextPage %}
+            <a href="{{ url_for('main.characters', page=current_page+1) }}"
+                class="inline-flex items-center gap-2 px-6 py-2.5 bg-ds-card border border-white/[0.06] rounded-full text-sm font-medium hover:border-crimson hover:text-crimson transition-all">
+                Siguiente
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

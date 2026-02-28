@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block title %}Demon Slayer Explorer | Videos{% endblock %}
+
+{% block content %}
+<!-- Videos Hero -->
+<section class="pt-32 pb-10" id="videos-hero">
+    <div class="max-w-[1280px] mx-auto px-6">
+        <div class="text-center mb-10 animate-on-scroll">
+            <span
+                class="inline-block px-4 py-1 bg-crimson/10 text-crimson rounded-full text-xs font-semibold uppercase tracking-widest mb-4">YouTube</span>
+            <h1 class="font-heading text-3xl md:text-4xl font-bold mb-3">Videos de Demon Slayer</h1>
+            <p class="text-gray-400 max-w-lg mx-auto">Descubre las mejores peleas, momentos épicos y análisis del
+                universo de Kimetsu no Yaiba</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="max-w-[680px] mx-auto mb-8 animate-on-scroll">
+            <form class="flex gap-3 max-sm:flex-col" id="video-search-form">
+                <div class="flex-1 relative flex items-center">
+                    <svg class="absolute left-4 text-gray-500 pointer-events-none" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="video-search-input" placeholder="Buscar videos de Demon Slayer..."
+                        value="{{ active_query }}" autocomplete="off"
+                        class="w-full py-3.5 pl-12 pr-5 bg-ds-card border border-white/[0.06] rounded-full text-gray-100 font-body outline-none focus:border-crimson focus:shadow-[0_0_0_3px_rgba(225,29,72,0.15)] transition-all placeholder:text-gray-500">
+                </div>
+                <button type="submit"
+                    class="px-8 py-3.5 bg-crimson hover:bg-crimson-dark text-white rounded-full font-heading font-semibold transition-all hover:-translate-y-0.5"
+                    id="video-search-btn">
+                    Buscar
+                </button>
+            </form>
+        </div>
+
+        <!-- Preset Categories -->
+        <div class="flex flex-wrap gap-2.5 justify-center max-w-[800px] mx-auto animate-on-scroll" id="video-presets">
+            {% for preset in presets %}
+            <button
+                class="px-5 py-2 bg-ds-card border border-white/[0.06] rounded-full text-gray-400 text-sm font-medium cursor-pointer transition-all hover:bg-ds-card-hover hover:border-white/20 hover:text-gray-200 hover:-translate-y-0.5 whitespace-nowrap
+                {{ 'bg-crimson/10 border-crimson text-crimson font-semibold shadow-[0_0_16px_rgba(225,29,72,0.15)]' if preset == active_query }}"
+                data-query="{{ preset }}" id="preset-{{ loop.index }}">
+                {{ preset.replace("Demon Slayer ", "").replace("Kimetsu no Yaiba ", "") }}
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Video Grid -->
+<section class="py-16" id="video-results">
+    <div class="max-w-[1280px] mx-auto px-6">
+        <!-- Loading -->
+        <div class="flex flex-col items-center gap-4 py-20 text-gray-400 hidden" id="video-loading">
+            <div class="video-spinner"></div>
+            <p>Buscando videos...</p>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="video-grid">
+            {% for video in videos %}
+            <div class="group bg-ds-card border border-white/[0.06] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_0_40px_rgba(225,29,72,0.1)] animate-on-scroll"
+                id="video-{{ video.id }}">
+                <div class="relative cursor-pointer overflow-hidden aspect-video" data-video-id="{{ video.id }}">
+                    <img src="{{ video.thumbnail }}" alt="{{ video.title }}"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy">
+                    <div
+                        class="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div
+                            class="w-14 h-14 flex items-center justify-center bg-crimson/90 rounded-full text-white shadow-[0_4px_24px_rgba(225,29,72,0.4)] transition-transform group-hover:scale-110">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                    <span
+                        class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 bg-red-600/85 text-white rounded text-[0.65rem] font-bold uppercase tracking-wide backdrop-blur-sm">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 4-8 4z" />
+                        </svg>
+                        YouTube
+                    </span>
+                </div>
+                <div class="p-4 pb-5">
+                    <h3
+                        class="text-sm font-semibold leading-snug mb-2 line-clamp-2 group-hover:text-crimson transition-colors">
+                        {{ video.title }}</h3>
+                    <p class="text-xs text-gray-500">{{ video.channel }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Empty -->
+        <div class="text-center py-20 hidden" id="video-empty">
+            <div class="text-5xl mb-4">🎬</div>
+            <h3 class="font-heading text-2xl font-bold mb-3">No se encontraron videos</h3>
+            <p class="text-gray-400 max-w-sm mx-auto">Intenta con otro término de búsqueda relacionado con Demon Slayer
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Video Modal -->
+<div class="video-modal" id="video-modal">
+    <div class="absolute inset-0 bg-black/85 backdrop-blur-lg" id="video-modal-overlay"></div>
+    <div class="video-modal-content">
+        <button
+            class="absolute -top-12 right-0 w-10 h-10 flex items-center justify-center bg-white/10 border border-white/20 rounded-full text-white hover:bg-crimson hover:border-crimson hover:rotate-90 transition-all cursor-pointer"
+            id="video-modal-close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="relative pb-[56.25%] rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.5)]">
+            <iframe id="video-iframe" src="" frameborder="0" class="absolute inset-0 w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const searchForm = document.getElementById('video-search-form');
+        const searchInput = document.getElementById('video-search-input');
+        const videoGrid = document.getElementById('video-grid');
+        const videoLoading = document.getElementById('video-loading');
+        const videoEmpty = document.getElementById('video-empty');
+        const presetBtns = document.querySelectorAll('[data-query]');
+        const modal = document.getElementById('video-modal');
+        const modalOverlay = document.getElementById('video-modal-overlay');
+        const modalClose = document.getElementById('video-modal-close');
+        const videoIframe = document.getElementById('video-iframe');
+
+        async function searchVideos(query) {
+            videoGrid.classList.add('hidden');
+            videoEmpty.classList.add('hidden');
+            videoLoading.classList.remove('hidden');
+
+            try {
+                const res = await fetch(`/api/youtube-search?q=${encodeURIComponent(query)}`);
+                const data = await res.json();
+                videoLoading.classList.add('hidden');
+
+                if (!data.length) {
+                    videoEmpty.classList.remove('hidden');
+                    return;
+                }
+
+                videoGrid.innerHTML = data.map(v => `
+                <div class="group bg-ds-card border border-white/[0.06] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_0_40px_rgba(225,29,72,0.1)] animate-on-scroll visible">
+                    <div class="relative cursor-pointer overflow-hidden aspect-video" data-video-id="${v.id}">
+                        <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div class="w-14 h-14 flex items-center justify-center bg-crimson/90 rounded-full text-white shadow-[0_4px_24px_rgba(225,29,72,0.4)]">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 bg-red-600/85 text-white rounded text-[0.65rem] font-bold uppercase tracking-wide backdrop-blur-sm">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.488 3.45.029 5.804 0 12c.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0C23.512 20.55 23.971 18.196 24 12c-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 4-8 4z"/></svg>
+                            YouTube
+                        </span>
+                    </div>
+                    <div class="p-4 pb-5">
+                        <h3 class="text-sm font-semibold leading-snug mb-2 line-clamp-2 group-hover:text-crimson transition-colors">${v.title}</h3>
+                        <p class="text-xs text-gray-500">${v.channel}</p>
+                    </div>
+                </div>
+            `).join('');
+
+                videoGrid.classList.remove('hidden');
+                bindVideoClicks();
+            } catch (err) {
+                console.error('[Videos]', err);
+                videoLoading.classList.add('hidden');
+                videoEmpty.classList.remove('hidden');
+            }
+        }
+
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = searchInput.value.trim();
+            if (query) {
+                presetBtns.forEach(b => { b.classList.remove('bg-crimson/10', 'border-crimson', 'text-crimson', 'font-semibold'); });
+                searchVideos(query);
+            }
+        });
+
+        presetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const query = btn.dataset.query;
+                searchInput.value = query;
+                presetBtns.forEach(b => { b.classList.remove('bg-crimson/10', 'border-crimson', 'text-crimson', 'font-semibold'); });
+                btn.classList.add('bg-crimson/10', 'border-crimson', 'text-crimson', 'font-semibold');
+                searchVideos(query);
+            });
+        });
+
+        function openModal(videoId) {
+            videoIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.classList.remove('active');
+            videoIframe.src = '';
+            document.body.style.overflow = '';
+        }
+        modalOverlay.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        function bindVideoClicks() {
+            document.querySelectorAll('[data-video-id]').forEach(wrap => {
+                wrap.addEventListener('click', () => openModal(wrap.dataset.videoId));
+            });
+        }
+        bindVideoClicks();
+    });
+</script>
+{% endblock %}

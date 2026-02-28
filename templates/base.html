@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explora personajes y estilos de combate del anime Demon Slayer - Kimetsu no Yaiba">
+    <title>{% block title %}Demon Slayer Explorer{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ds: {
+                            bg: '#08080c',
+                            surface: '#0e0e14',
+                            card: '#12121a',
+                            'card-hover': '#1a1a24',
+                        },
+                        crimson: {
+                            DEFAULT: '#e11d48',
+                            dark: '#be123c',
+                            glow: 'rgba(225,29,72,0.15)',
+                        },
+                        gold: {
+                            DEFAULT: '#fbbf24',
+                            dark: '#d97706',
+                        },
+                        // Combat style colors
+                        cs: {
+                            sun: '#f59e0b',
+                            water: '#3b82f6',
+                            flame: '#ef4444',
+                            thunder: '#eab308',
+                            wind: '#22c55e',
+                            mist: '#a78bfa',
+                            stone: '#a8a29e',
+                            insect: '#c084fc',
+                            love: '#f472b6',
+                            sound: '#f97316',
+                            serpent: '#16a34a',
+                            beast: '#78716c',
+                            flower: '#fb7185',
+                            moon: '#6366f1',
+                            blood: '#dc2626',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        body: ['Noto Sans JP', 'Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 8s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+                        'shimmer': 'shimmer 0.8s ease',
+                        'fade-up': 'fadeUp 0.6s ease forwards',
+                        'spin-slow': 'spin 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 0.5 },
+                            '50%': { opacity: 1 },
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        },
+                        fadeUp: {
+                            from: { opacity: 0, transform: 'translateY(30px)' },
+                            to: { opacity: 1, transform: 'translateY(0)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="font-body bg-ds-bg text-gray-100 min-h-screen antialiased">
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Cursor Glow (desktop only) -->
+    <div id="cursor-glow"></div>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition">
+        <span class="transition-logo">⚔️</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 h-[72px] transition-all duration-300 border-b border-transparent"
+        id="navbar">
+        <div class="max-w-[1280px] mx-auto px-6 h-full flex items-center justify-between gap-8">
+            <a href="{{ url_for('main.home') }}"
+                class="flex items-center gap-2 text-lg font-heading font-bold no-underline group">
+                <span class="text-2xl group-hover:scale-110 transition-transform">⚔️</span>
+                <span>Demon<span class="text-crimson">Slayer</span></span>
+            </a>
+
+            <ul class="hidden md:flex items-center gap-2 list-none" id="nav-menu">
+                <li><a href="{{ url_for('main.home') }}"
+                        class="nav-link-item {% if request.endpoint == 'main.home' %}active{% endif %}">Inicio</a></li>
+                <li><a href="{{ url_for('main.characters') }}"
+                        class="nav-link-item {% if request.endpoint in ['main.characters', 'main.character_detail'] %}active{% endif %}">Personajes</a>
+                </li>
+                <li><a href="{{ url_for('main.combat_styles') }}"
+                        class="nav-link-item {% if request.endpoint in ['main.combat_styles', 'main.combat_style_detail'] %}active{% endif %}">Estilos
+                        de Combate</a></li>
+                <li><a href="{{ url_for('main.videos') }}"
+                        class="nav-link-item {% if request.endpoint == 'main.videos' %}active{% endif %}">Videos</a>
+                </li>
+            </ul>
+
+            <form action="{{ url_for('main.search') }}" method="GET"
+                class="hidden md:flex items-center bg-white/5 border border-white/[0.06] rounded-full overflow-hidden focus-within:border-crimson focus-within:shadow-[0_0_0_3px_rgba(225,29,72,0.15)] transition-all">
+                <input type="text" name="q" placeholder="Buscar personaje..." value="{{ request.args.get('q', '') }}"
+                    class="bg-transparent border-none px-4 py-2 text-gray-100 text-sm outline-none w-40 focus:w-52 transition-all placeholder:text-gray-500"
+                    id="search-input">
+                <button type="submit" class="px-3 py-2 text-gray-400 hover:text-crimson transition-colors"
+                    id="search-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <button class="md:hidden flex flex-col gap-[5px] bg-transparent border-none cursor-pointer p-1"
+                id="nav-toggle" aria-label="Toggle menu">
+                <span class="block w-5 h-0.5 bg-gray-300 transition-all origin-center"></span>
+                <span class="block w-5 h-0.5 bg-gray-300 transition-all origin-center"></span>
+                <span class="block w-5 h-0.5 bg-gray-300 transition-all origin-center"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed top-[72px] left-0 right-0 bg-ds-bg/95 backdrop-blur-xl border-b border-white/[0.06] z-40 hidden flex-col p-4 md:hidden"
+        id="mobile-menu">
+        <a href="{{ url_for('main.home') }}"
+            class="py-3 px-4 text-gray-300 hover:text-crimson transition-colors rounded-lg hover:bg-white/5">Inicio</a>
+        <a href="{{ url_for('main.characters') }}"
+            class="py-3 px-4 text-gray-300 hover:text-crimson transition-colors rounded-lg hover:bg-white/5">Personajes</a>
+        <a href="{{ url_for('main.combat_styles') }}"
+            class="py-3 px-4 text-gray-300 hover:text-crimson transition-colors rounded-lg hover:bg-white/5">Estilos de
+            Combate</a>
+        <a href="{{ url_for('main.videos') }}"
+            class="py-3 px-4 text-gray-300 hover:text-crimson transition-colors rounded-lg hover:bg-white/5">Videos</a>
+        <form action="{{ url_for('main.search') }}" method="GET" class="mt-2 flex">
+            <input type="text" name="q" placeholder="Buscar..."
+                class="flex-1 bg-ds-card border border-white/[0.06] rounded-full px-4 py-2 text-gray-100 text-sm outline-none">
+        </form>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ds-surface border-t border-white/[0.06] pt-16 pb-8">
+        <div
+            class="max-w-[1280px] mx-auto px-6 flex flex-wrap justify-between items-start gap-8 max-md:flex-col max-md:text-center">
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2 text-lg font-heading font-bold max-md:justify-center">
+                    <span class="text-2xl">⚔️</span>
+                    <span>Demon<span class="text-crimson">Slayer</span> Explorer</span>
+                </div>
+                <p class="text-gray-500 text-sm">Explora el universo de Kimetsu no Yaiba</p>
+            </div>
+            <div class="flex gap-6 max-md:justify-center">
+                <a href="{{ url_for('main.home') }}"
+                    class="text-gray-400 text-sm hover:text-crimson transition-colors">Inicio</a>
+                <a href="{{ url_for('main.characters') }}"
+                    class="text-gray-400 text-sm hover:text-crimson transition-colors">Personajes</a>
+                <a href="{{ url_for('main.combat_styles') }}"
+                    class="text-gray-400 text-sm hover:text-crimson transition-colors">Estilos de Combate</a>
+                <a href="{{ url_for('main.videos') }}"
+                    class="text-gray-400 text-sm hover:text-crimson transition-colors">Videos</a>
+            </div>
+            <div class="max-md:text-center">
+                <p class="text-sm">Powered by <a href="https://www.demonslayer-api.com" target="_blank" rel="noopener"
+                        class="text-crimson hover:text-crimson-dark transition-colors">Demon Slayer API</a></p>
+                <p class="text-gray-500 text-xs mt-1">&copy; 2026 Demon Slayer Explorer</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-ds-bg/85', 'backdrop-blur-xl', 'border-white/[0.06]');
+                navbar.style.background = 'rgba(8, 8, 12, 0.85)';
+                navbar.style.backdropFilter = 'blur(20px)';
+                navbar.style.borderColor = 'rgba(255,255,255,0.06)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderColor = 'transparent';
+            }
+        });
+
+        // Mobile menu toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        navToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            navToggle.classList.toggle('active');
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    </script>
+
+    <!-- Epic Animations Engine -->
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+</body>
+
+</html>

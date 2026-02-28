@@ -1,0 +1,1239 @@
+/* ===============================
+   DEMON SLAYER EXPLORER
+   Custom animations & keyframes
+   (Tailwind handles all layout/spacing)
+   =============================== */
+
+/* ---------- Global Resets ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---------- Nav Link Items ---------- */
+.nav-link-item {
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #a1a1aa;
+    transition: all 0.2s ease;
+}
+
+.nav-link-item:hover {
+    color: #f0f0f5;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-link-item.active {
+    color: #e11d48;
+    background: rgba(225, 29, 72, 0.12);
+}
+
+/* ---------- Scroll Animations ---------- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-on-scroll:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.animate-on-scroll:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+.animate-on-scroll:nth-child(4) {
+    transition-delay: 0.3s;
+}
+
+.animate-on-scroll:nth-child(5) {
+    transition-delay: 0.4s;
+}
+
+.animate-on-scroll:nth-child(6) {
+    transition-delay: 0.5s;
+}
+
+/* ---------- Hero Orbs ---------- */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes scroll-line {
+    0% {
+        height: 0;
+        opacity: 0;
+    }
+
+    50% {
+        height: 30px;
+        opacity: 1;
+    }
+
+    100% {
+        height: 0;
+        opacity: 0;
+    }
+}
+
+/* ---------- Card Shine Effect ---------- */
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.card-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+    pointer-events: none;
+}
+
+/* ==========================================
+   COMBAT STYLE THEME ANIMATIONS
+   ========================================== */
+
+/* --- Glow Border Base --- */
+.cs-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.cs-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cs-glow:hover::before {
+    opacity: 1;
+}
+
+/* --- Sun Breathing --- */
+.cs-sun {
+    --cs-color: #f59e0b;
+    --cs-glow: rgba(245, 158, 11, 0.15);
+}
+
+.cs-sun::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-sun:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-sun .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes sun-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 35px rgba(245, 158, 11, 0.5), 0 0 60px rgba(245, 158, 11, 0.2);
+    }
+}
+
+.cs-sun:hover .cs-anim-target {
+    animation: sun-pulse 2s ease-in-out infinite;
+}
+
+/* --- Water Breathing --- */
+.cs-water {
+    --cs-color: #3b82f6;
+    --cs-glow: rgba(59, 130, 246, 0.15);
+}
+
+.cs-water::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-water:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-water .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes water-wave {
+    0% {
+        transform: translateX(0) scaleY(1);
+    }
+
+    25% {
+        transform: translateX(-5px) scaleY(1.02);
+    }
+
+    50% {
+        transform: translateX(0) scaleY(1);
+    }
+
+    75% {
+        transform: translateX(5px) scaleY(0.98);
+    }
+
+    100% {
+        transform: translateX(0) scaleY(1);
+    }
+}
+
+.cs-water:hover .cs-anim-target {
+    animation: water-wave 3s ease-in-out infinite;
+}
+
+/* --- Flame Breathing --- */
+.cs-flame {
+    --cs-color: #ef4444;
+    --cs-glow: rgba(239, 68, 68, 0.15);
+}
+
+.cs-flame::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-flame:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-flame .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes flame-flicker {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+
+    25% {
+        opacity: 0.9;
+        transform: scaleY(1.03);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(0.98);
+    }
+
+    75% {
+        opacity: 0.95;
+        transform: scaleY(1.02);
+    }
+}
+
+.cs-flame:hover .cs-anim-target {
+    animation: flame-flicker 1.5s ease-in-out infinite;
+}
+
+/* --- Thunder Breathing --- */
+.cs-thunder {
+    --cs-color: #eab308;
+    --cs-glow: rgba(234, 179, 8, 0.15);
+}
+
+.cs-thunder::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-thunder:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-thunder .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes thunder-flash {
+
+    0%,
+    90%,
+    100% {
+        opacity: 1;
+    }
+
+    92% {
+        opacity: 0.3;
+    }
+
+    94% {
+        opacity: 1;
+    }
+
+    96% {
+        opacity: 0.5;
+    }
+
+    98% {
+        opacity: 1;
+    }
+}
+
+.cs-thunder:hover .cs-anim-target {
+    animation: thunder-flash 2s ease-in-out infinite;
+}
+
+/* --- Wind Breathing --- */
+.cs-wind {
+    --cs-color: #22c55e;
+    --cs-glow: rgba(34, 197, 94, 0.15);
+}
+
+.cs-wind::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-wind:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-wind .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes wind-gust {
+
+    0%,
+    100% {
+        transform: translateX(0) rotate(0);
+    }
+
+    30% {
+        transform: translateX(3px) rotate(0.5deg);
+    }
+
+    60% {
+        transform: translateX(-2px) rotate(-0.3deg);
+    }
+}
+
+.cs-wind:hover .cs-anim-target {
+    animation: wind-gust 2s ease-in-out infinite;
+}
+
+/* --- Mist Breathing --- */
+.cs-mist {
+    --cs-color: #a78bfa;
+    --cs-glow: rgba(167, 139, 250, 0.15);
+}
+
+.cs-mist::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-mist:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-mist .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes mist-fade {
+
+    0%,
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    50% {
+        opacity: 0.85;
+        filter: blur(1px);
+    }
+}
+
+.cs-mist:hover .cs-anim-target {
+    animation: mist-fade 3s ease-in-out infinite;
+}
+
+/* --- Stone Breathing --- */
+.cs-stone {
+    --cs-color: #a8a29e;
+    --cs-glow: rgba(168, 162, 158, 0.15);
+}
+
+.cs-stone::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-stone:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-stone .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes stone-shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10% {
+        transform: translateX(-2px);
+    }
+
+    20% {
+        transform: translateX(2px);
+    }
+
+    30% {
+        transform: translateX(-1px);
+    }
+
+    40% {
+        transform: translateX(1px);
+    }
+
+    50% {
+        transform: translateX(0);
+    }
+}
+
+.cs-stone:hover .cs-anim-target {
+    animation: stone-shake 2s ease-in-out infinite;
+}
+
+/* --- Insect Breathing --- */
+.cs-insect {
+    --cs-color: #c084fc;
+    --cs-glow: rgba(192, 132, 252, 0.15);
+}
+
+.cs-insect::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-insect:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-insect .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes insect-dart {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    20% {
+        transform: translate(2px, -1px);
+    }
+
+    40% {
+        transform: translate(-1px, 2px);
+    }
+
+    60% {
+        transform: translate(1px, 1px);
+    }
+
+    80% {
+        transform: translate(-2px, -1px);
+    }
+}
+
+.cs-insect:hover .cs-anim-target {
+    animation: insect-dart 1s ease-in-out infinite;
+}
+
+/* --- Love Breathing --- */
+.cs-love {
+    --cs-color: #f472b6;
+    --cs-glow: rgba(244, 114, 182, 0.15);
+}
+
+.cs-love::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-love:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-love .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes love-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+.cs-love:hover .cs-anim-target {
+    animation: love-pulse 1.5s ease-in-out infinite;
+}
+
+/* --- Sound Breathing --- */
+.cs-sound {
+    --cs-color: #f97316;
+    --cs-glow: rgba(249, 115, 22, 0.15);
+}
+
+.cs-sound::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-sound:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-sound .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes sound-vibrate {
+
+    0%,
+    100% {
+        transform: scaleX(1);
+    }
+
+    25% {
+        transform: scaleX(1.01);
+    }
+
+    50% {
+        transform: scaleX(0.99);
+    }
+
+    75% {
+        transform: scaleX(1.01);
+    }
+}
+
+.cs-sound:hover .cs-anim-target {
+    animation: sound-vibrate 0.8s ease-in-out infinite;
+}
+
+/* --- Serpent Breathing --- */
+.cs-serpent {
+    --cs-color: #16a34a;
+    --cs-glow: rgba(22, 163, 74, 0.15);
+}
+
+.cs-serpent::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-serpent:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-serpent .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes serpent-slither {
+
+    0%,
+    100% {
+        transform: translateX(0) skewX(0);
+    }
+
+    25% {
+        transform: translateX(3px) skewX(0.5deg);
+    }
+
+    75% {
+        transform: translateX(-3px) skewX(-0.5deg);
+    }
+}
+
+.cs-serpent:hover .cs-anim-target {
+    animation: serpent-slither 2s ease-in-out infinite;
+}
+
+/* --- Beast Breathing --- */
+.cs-beast {
+    --cs-color: #78716c;
+    --cs-glow: rgba(120, 113, 108, 0.15);
+}
+
+.cs-beast::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-beast:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-beast .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes beast-rage {
+
+    0%,
+    60%,
+    100% {
+        transform: rotate(0);
+    }
+
+    10% {
+        transform: rotate(-2deg);
+    }
+
+    20% {
+        transform: rotate(2deg);
+    }
+
+    30% {
+        transform: rotate(-1deg);
+    }
+
+    40% {
+        transform: rotate(1deg);
+    }
+
+    50% {
+        transform: rotate(0);
+    }
+}
+
+.cs-beast:hover .cs-anim-target {
+    animation: beast-rage 1.5s ease-in-out infinite;
+}
+
+/* --- Flower Breathing --- */
+.cs-flower {
+    --cs-color: #fb7185;
+    --cs-glow: rgba(251, 113, 133, 0.15);
+}
+
+.cs-flower::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-flower:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-flower .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes flower-bloom {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(0);
+    }
+
+    50% {
+        transform: scale(1.02) rotate(1deg);
+    }
+}
+
+.cs-flower:hover .cs-anim-target {
+    animation: flower-bloom 2.5s ease-in-out infinite;
+}
+
+/* --- Moon Breathing --- */
+.cs-moon {
+    --cs-color: #6366f1;
+    --cs-glow: rgba(99, 102, 241, 0.15);
+}
+
+.cs-moon::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-moon:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-moon .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes moon-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+        opacity: 1;
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(99, 102, 241, 0.6), 0 0 80px rgba(99, 102, 241, 0.2);
+        opacity: 0.95;
+    }
+}
+
+.cs-moon:hover .cs-anim-target {
+    animation: moon-glow 3s ease-in-out infinite;
+}
+
+/* --- Blood Demon Arts (default demon) --- */
+.cs-blood {
+    --cs-color: #dc2626;
+    --cs-glow: rgba(220, 38, 38, 0.15);
+}
+
+.cs-blood::before {
+    box-shadow: inset 0 0 30px var(--cs-glow), 0 0 20px var(--cs-glow);
+}
+
+.cs-blood:hover {
+    border-color: var(--cs-color) !important;
+}
+
+.cs-blood .cs-accent {
+    color: var(--cs-color);
+}
+
+@keyframes blood-aura {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(220, 38, 38, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(220, 38, 38, 0.5), 0 0 60px rgba(220, 38, 38, 0.15);
+    }
+}
+
+.cs-blood:hover .cs-anim-target {
+    animation: blood-aura 2s ease-in-out infinite;
+}
+
+/* ---------- Video Modal ---------- */
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.video-modal.active {
+    pointer-events: all;
+    opacity: 1;
+}
+
+.video-modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 960px;
+    z-index: 2;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.video-modal.active .video-modal-content {
+    transform: scale(1);
+}
+
+/* ---------- Spinner ---------- */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.video-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #e11d48;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* ==========================================
+   EPIC ANIMATIONS — NEW SYSTEMS
+   ========================================== */
+
+/* ---------- Particle Canvas ---------- */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+}
+
+/* ---------- Cursor Glow ---------- */
+#cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 9998;
+    transition: opacity 0.3s ease;
+    will-change: transform;
+}
+
+#cursor-glow.cursor-glow-active {
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.15) 0%, rgba(251, 191, 36, 0.05) 40%, transparent 70%);
+    width: 400px;
+    height: 400px;
+}
+
+/* ---------- Page Transition Overlay ---------- */
+#page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: linear-gradient(135deg, #08080c 0%, #1a0a10 50%, #08080c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: clip-path 0.5s cubic-bezier(0.77, 0, 0.175, 1),
+        opacity 0.3s ease;
+    clip-path: circle(150% at 50% 50%);
+}
+
+#page-transition.page-loaded {
+    clip-path: circle(0% at 50% 50%);
+    pointer-events: none;
+}
+
+#page-transition.page-leaving {
+    clip-path: circle(150% at 50% 50%);
+    pointer-events: all;
+}
+
+#page-transition .transition-logo {
+    font-size: 3rem;
+    animation: pulse-glow-fast 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow-fast {
+    from {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* ---------- Reveal Animations ---------- */
+[data-reveal] {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal="up"] {
+    transform: translateY(60px);
+}
+
+[data-reveal="left"] {
+    transform: translateX(-60px);
+}
+
+[data-reveal="right"] {
+    transform: translateX(60px);
+}
+
+[data-reveal="scale"] {
+    transform: scale(0.85);
+}
+
+[data-reveal="rotate"] {
+    transform: rotate(-5deg) translateY(30px);
+}
+
+[data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1) rotate(0);
+}
+
+/* Stagger delays for grid children */
+[data-reveal].revealed.reveal-up:nth-child(1) {
+    transition-delay: 0s;
+}
+
+[data-reveal].revealed.reveal-up:nth-child(2) {
+    transition-delay: 0.08s;
+}
+
+[data-reveal].revealed.reveal-up:nth-child(3) {
+    transition-delay: 0.16s;
+}
+
+[data-reveal].revealed.reveal-up:nth-child(4) {
+    transition-delay: 0.24s;
+}
+
+[data-reveal].revealed.reveal-up:nth-child(5) {
+    transition-delay: 0.32s;
+}
+
+[data-reveal].revealed.reveal-up:nth-child(6) {
+    transition-delay: 0.40s;
+}
+
+[data-reveal].revealed.reveal-up:nth-child(7) {
+    transition-delay: 0.48s;
+}
+
+[data-reveal].revealed.reveal-up:nth-child(8) {
+    transition-delay: 0.56s;
+}
+
+/* ---------- Ripple Effect ---------- */
+@keyframes ripple-expand {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* ---------- Animated Gradient Border ---------- */
+.animated-border {
+    position: relative;
+}
+
+.animated-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 40%,
+            rgba(225, 29, 72, 0.6) 50%,
+            transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: border-rotate 4s linear infinite;
+}
+
+.animated-border:hover::after {
+    opacity: 1;
+}
+
+@keyframes border-rotate {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+/* CSS property registration for gradient animation */
+@property --border-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* ---------- Glitch Effect (404 Page) ---------- */
+[data-glitch] {
+    position: relative;
+    display: inline-block;
+}
+
+[data-glitch]::before,
+[data-glitch]::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-glitch]::before {
+    animation: glitch-1 3s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    color: #e11d48;
+    -webkit-text-fill-color: currentColor;
+}
+
+[data-glitch]::after {
+    animation: glitch-2 3s infinite linear alternate-reverse;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    color: #fbbf24;
+    -webkit-text-fill-color: currentColor;
+}
+
+@keyframes glitch-1 {
+
+    0%,
+    80% {
+        transform: translate(0);
+    }
+
+    82% {
+        transform: translate(-4px, -2px);
+    }
+
+    84% {
+        transform: translate(4px, 2px);
+    }
+
+    86% {
+        transform: translate(-2px, 1px);
+    }
+
+    88% {
+        transform: translate(0);
+    }
+
+    90% {
+        transform: translate(3px, -1px);
+    }
+
+    92% {
+        transform: translate(-3px, 2px);
+    }
+
+    94%,
+    100% {
+        transform: translate(0);
+    }
+}
+
+@keyframes glitch-2 {
+
+    0%,
+    75% {
+        transform: translate(0);
+    }
+
+    77% {
+        transform: translate(3px, 1px);
+    }
+
+    79% {
+        transform: translate(-3px, -1px);
+    }
+
+    81% {
+        transform: translate(2px, -2px);
+    }
+
+    83% {
+        transform: translate(0);
+    }
+
+    85% {
+        transform: translate(-4px, 2px);
+    }
+
+    87% {
+        transform: translate(4px, -1px);
+    }
+
+    89%,
+    100% {
+        transform: translate(0);
+    }
+}
+
+/* ---------- Breathing Glow (Badges) ---------- */
+.breathing-glow {
+    animation: breathing-glow 3s ease-in-out infinite;
+}
+
+@keyframes breathing-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(225, 29, 72, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(225, 29, 72, 0.4), 0 0 40px rgba(225, 29, 72, 0.1);
+    }
+}
+
+/* ---------- Text Shimmer ---------- */
+.text-shimmer {
+    background: linear-gradient(90deg,
+            #e11d48 0%,
+            #fbbf24 25%,
+            #e11d48 50%,
+            #fbbf24 75%,
+            #e11d48 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-shimmer-move 3s linear infinite;
+}
+
+@keyframes text-shimmer-move {
+    to {
+        background-position: -200% center;
+    }
+}
+
+/* ---------- Floating Badge ---------- */
+.float-badge {
+    animation: float-badge 3s ease-in-out infinite;
+}
+
+@keyframes float-badge {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    25% {
+        transform: translateY(-3px) rotate(1deg);
+    }
+
+    75% {
+        transform: translateY(3px) rotate(-1deg);
+    }
+}
+
+/* ---------- Navbar Transition ---------- */
+#navbar {
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        background 0.3s ease,
+        border-color 0.3s ease !important;
+}
+
+/* ---------- Card 3D Reflection ---------- */
+[data-tilt] {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+[data-tilt]>* {
+    transform: translateZ(20px);
+}
+
+/* ---------- Hover Scale Grow ---------- */
+.hover-grow {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hover-grow:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- Skeleton Loader Shimmer ---------- */
+.skeleton-shimmer {
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.03) 25%,
+            rgba(255, 255, 255, 0.08) 50%,
+            rgba(255, 255, 255, 0.03) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ---------- Typewriter Cursor ---------- */
+.typewriter-cursor::after {
+    content: '|';
+    animation: blink-cursor 0.8s step-end infinite;
+    color: #e11d48;
+    font-weight: 300;
+}
+
+@keyframes blink-cursor {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}

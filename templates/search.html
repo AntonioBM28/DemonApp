@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Buscar | Demon Slayer Explorer{% endblock %}
+
+{% block content %}
+<section class="pt-32 pb-24">
+    <div class="max-w-[1280px] mx-auto px-6">
+        <div class="text-center mb-12 animate-on-scroll">
+            <span
+                class="inline-block px-4 py-1 bg-crimson/10 text-crimson rounded-full text-xs font-semibold uppercase tracking-widest mb-4">Buscar</span>
+            <h1 class="font-heading text-3xl md:text-4xl font-bold mb-6">Buscar Personajes</h1>
+
+            <form action="{{ url_for('main.search') }}" method="GET"
+                class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+                <input type="text" name="q" value="{{ query }}" placeholder="Escribe el nombre del personaje..."
+                    class="flex-1 px-6 py-3.5 bg-ds-card border border-white/[0.06] rounded-full text-gray-100 font-body outline-none focus:border-crimson focus:shadow-[0_0_0_3px_rgba(225,29,72,0.15)] transition-all placeholder:text-gray-500"
+                    id="search-page-input">
+                <button type="submit"
+                    class="px-8 py-3.5 bg-crimson hover:bg-crimson-dark text-white rounded-full font-heading font-semibold transition-all hover:-translate-y-0.5"
+                    id="search-page-btn">Buscar</button>
+            </form>
+        </div>
+
+        {% if query %}
+        <p class="text-center text-gray-400 mb-8">
+            {% if characters %}
+            Se encontraron <span class="text-crimson font-bold">{{ characters|length }}</span> resultados para "<span
+                class="text-gray-200">{{ query }}</span>"
+            {% else %}
+            No se encontraron resultados para "<span class="text-gray-200">{{ query }}</span>"
+            {% endif %}
+        </p>
+        {% endif %}
+
+        {% if characters %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for char in characters %}
+            <a href="{{ url_for('main.character_detail', character_id=char.id) }}"
+                class="group relative bg-ds-card border border-white/[0.06] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-white/20 hover:shadow-[0_0_40px_rgba(225,29,72,0.1)] animate-on-scroll"
+                id="search-char-{{ char.id }}">
+                <div class="relative overflow-hidden aspect-[3/4]">
+                    <img src="{{ char.img }}" alt="{{ char.name }}"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ds-card via-transparent to-transparent"></div>
+                    <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider
+                        {% if char.race|lower == 'demon' %}bg-rose-500/30 text-rose-400 border border-rose-500/30
+                        {% else %}bg-blue-500/30 text-blue-400 border border-blue-500/30{% endif %}">
+                        {{ char.race }}
+                    </span>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-heading text-base font-bold">{{ char.name }}</h3>
+                </div>
+                <div class="card-shine"></div>
+            </a>
+            {% endfor %}
+        </div>
+        {% elif query %}
+        <div class="text-center py-20">
+            <div class="text-5xl mb-4">🔍</div>
+            <h3 class="font-heading text-2xl font-bold mb-3">Sin resultados</h3>
+            <p class="text-gray-400 max-w-sm mx-auto mb-6">Intenta con otro nombre o término de búsqueda</p>
+            <a href="{{ url_for('main.characters') }}"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-crimson hover:bg-crimson-dark text-white rounded-full font-heading font-semibold transition-all">Ver
+                todos los personajes</a>
+        </div>
+        {% else %}
+        <div class="text-center py-20">
+            <div class="text-5xl mb-4">⚔️</div>
+            <h3 class="font-heading text-2xl font-bold mb-3">Busca tu personaje favorito</h3>
+            <p class="text-gray-400 max-w-sm mx-auto">Escribe un nombre para encontrar personajes de Demon Slayer</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
